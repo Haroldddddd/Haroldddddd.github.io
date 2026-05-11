@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>西奥 · Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-tint": "#5e5e5e",
+          "primary": "#000000",
+          "outline-variant": "#cfc4c5",
+          "secondary": "#5f5e5e",
+          "on-secondary-container": "#656464",
+          "error-container": "#ffdad6",
+          "on-secondary": "#ffffff",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff",
+          "surface-container": "#eeeeee",
+          "on-secondary-fixed-variant": "#474747",
+          "on-secondary-fixed": "#1b1c1c",
+          "on-background": "#1a1c1c",
+          "primary-fixed-dim": "#c6c6c6",
+          "on-primary-fixed-variant": "#474747",
+          "surface-container-low": "#f3f3f3",
+          "tertiary-fixed": "#e3e2e2",
+          "tertiary": "#000000",
+          "surface-container-highest": "#e2e2e2",
+          "on-surface": "#1a1c1c",
+          "surface-bright": "#f9f9f9",
+          "on-primary-fixed": "#1b1b1b",
+          "tertiary-fixed-dim": "#c6c6c6",
+          "surface-container-lowest": "#ffffff",
+          "inverse-on-surface": "#f1f1f1",
+          "surface-container-high": "#e8e8e8",
+          "surface": "#f9f9f9",
+          "on-tertiary-container": "#838484",
+          "tertiary-container": "#1a1c1c",
+          "primary-container": "#1b1b1b",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-fixed-variant": "#464747",
+          "on-surface-variant": "#4c4546",
+          "on-error": "#ffffff",
+          "secondary-fixed": "#e4e2e1",
+          "secondary-fixed-dim": "#c8c6c6",
+          "primary-fixed": "#e2e2e2",
+          "inverse-surface": "#2f3131",
+          "background": "#f9f9f9",
+          "inverse-primary": "#c6c6c6",
+          "on-primary-container": "#848484",
+          "on-tertiary-fixed": "#1a1c1c",
+          "outline": "#7e7576",
+          "surface-variant": "#e2e2e2",
+          "secondary-container": "#e4e2e1",
+          "surface-dim": "#dadada",
+          "on-error-container": "#93000a"
+        },
+        borderRadius: {
+          DEFAULT: "0px",
+          lg: "0px",
+          xl: "0px",
+          full: "9999px"
+        },
+        spacing: {
+          "section-padding": "120px",
+          "container-max": "1140px",
+          "stack-lg": "64px",
+          "unit": "8px",
+          "stack-sm": "16px",
+          "gutter": "24px",
+          "stack-md": "32px"
+        },
+        fontFamily: {
+          "body-lg": ["Inter"],
+          "h2": ["Inter"],
+          "label-sm": ["Inter"],
+          "h1": ["Inter"],
+          "body-md": ["Inter"],
+          "h3": ["Inter"]
+        },
+        fontSize: {
+          "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+          "h2": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+          "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" }],
+          "h1": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+          "h3": ["24px", { lineHeight: "1.3", letterSpacing: "0", fontWeight: "600" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body {
+    background-color: #f9f9f9;
+    color: #1a1c1c;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  /* ── Ticker ── */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 14px 0;
+    background: #000;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 30s linear infinite;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    white-space: nowrap;
+    padding: 0 32px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .ticker-dot {
+    color: #888;
+    padding: 0 8px;
+  }
+
+  /* ── Scroll-spy nav ── */
+  nav a.nav-active {
+    color: #000 !important;
+    font-weight: 700;
+    border-bottom: 2px solid #000;
+    padding-bottom: 4px;
+  }
+
+  /* ── Scroll-reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── Mobile menu ── */
+  #mobile-menu {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0; right: 0;
+    background: #f9f9f9;
+    border-bottom: 1px solid #cfc4c5;
+    z-index: 49;
+    padding: 24px;
+    flex-direction: column;
+    gap: 24px;
+  }
+  #mobile-menu.open { display: flex; }
+
+  /* ── Experience hover ── */
+  .exp-row:hover { background: #f3f3f3; }
+  .exp-row { transition: background 0.2s; }
+
+  /* ── Number counter ── */
+  .stat-number {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* ── Image hover lift ── */
+  .proj-img { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+  .proj-card:hover .proj-img { transform: scale(1.03); }
+</style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+
+<!-- ═══ TOP NAV ═══ -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant h-20" id="topnav">
+  <nav class="flex justify-between items-center max-w-container-max mx-auto h-full px-gutter">
+    <div class="font-h3 text-h3 font-bold text-primary tracking-tight">西奥</div>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-stack-md font-body-md text-body-md ml-auto" id="nav-links">
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" data-section="intro" href="#intro">Intro</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" data-section="experience" href="#experience">Experience</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" data-section="contact" href="#contact">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3 ml-stack-md">
+      <!-- Hamburger -->
+      <button class="md:hidden flex flex-col gap-1.5 p-2 cursor-pointer" id="hamburger" aria-label="Open menu">
+        <span class="block w-6 h-0.5 bg-primary transition-all duration-200" id="ham-line1"></span>
+        <span class="block w-6 h-0.5 bg-primary transition-all duration-200" id="ham-line2"></span>
+        <span class="block w-4 h-0.5 bg-primary transition-all duration-200" id="ham-line3"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <a class="font-h3 text-h3 text-primary" href="#intro" onclick="closeMobileMenu()">Intro</a>
+  <a class="font-h3 text-h3 text-primary" href="#experience" onclick="closeMobileMenu()">Experience</a>
+  <a class="font-h3 text-h3 text-primary" href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section class="pt-40 pb-24 px-gutter max-w-container-max mx-auto" id="intro">
+  <div class="flex flex-col gap-stack-md">
+    <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary reveal">CONSTANTLY PUSH MY LIMITS</p>
+    <h1 class="font-h1 text-h1 max-w-3xl reveal reveal-delay-1">
+      西奥 <span class="text-[0.65em] opacity-50 font-normal">陆昊辉</span>
+    </h1>
+    <div class="max-w-2xl text-on-surface-variant reveal reveal-delay-2 flex flex-col gap-2">
+      <p class="font-body-lg text-body-lg">一个矛盾的集合体：</p>
+      <ul class="flex flex-col gap-1 font-body-md text-body-md">
+        <li>· 感性 同时 非常理性</li>
+        <li>· 恐高 却 喜欢滑翔伞</li>
+        <li>· 文科生 却 总被认作理科生</li>
+        <li>· 热爱传统文化 但也 追踪最新AI发展</li>
+        <li>· i人 但 喜欢和陌生人聊天，时常做一个「暗访记者」</li>
+      </ul>
+    </div>
+    <div class="flex gap-stack-sm pt-stack-sm reveal reveal-delay-3">
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="bg-primary text-on-primary px-stack-md py-4 font-label-sm uppercase tracking-widest border border-primary hover:bg-white hover:text-primary transition-colors duration-200 cursor-pointer">
+        Contact Me
+      </button>
+      <a onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})" class="bg-white text-primary px-stack-md py-4 font-label-sm uppercase tracking-widest border border-primary hover:bg-primary hover:text-white transition-colors duration-200 cursor-pointer">
+        View Work ↓
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Product Manager</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">AI Agent Ecosystem</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Open Platform</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">小红书</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">腾讯 WeChat Pay</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">复旦大学</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">电商 × 创作者工具</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">新媒体传播</span><span class="ticker-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Product Manager</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">AI Agent Ecosystem</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Open Platform</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">小红书</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">腾讯 WeChat Pay</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">复旦大学</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">电商 × 创作者工具</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">新媒体传播</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+
+
+<!-- ═══ EDUCATION ═══ -->
+<section class="py-stack-lg max-w-container-max mx-auto px-gutter" id="education">
+  <div class="mb-stack-lg reveal">
+    <h2 class="font-h2 text-h2 uppercase">Education</h2>
+  </div>
+  <div class="flex flex-col border-t border-outline-variant">
+    <div class="py-stack-md border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-gutter exp-row reveal">
+      <div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary py-1">2016 — 2020</div>
+      <div class="md:col-span-3">
+        <h3 class="font-h3 text-h3">复旦大学新闻学院 · 学士</h3>
+        <p class="font-body-md text-body-md text-secondary">广告学系</p>
+      </div>
+    </div>
+    <div class="py-stack-md border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-gutter exp-row reveal reveal-delay-1">
+      <div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary py-1">2020 — 2022</div>
+      <div class="md:col-span-3">
+        <h3 class="font-h3 text-h3">复旦大学新闻学院 · 硕士</h3>
+        <p class="font-body-md text-body-md text-secondary">新媒体传播</p>
+      </div>
+    </div>
+    <div class="py-stack-md border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-gutter exp-row reveal reveal-delay-2">
+      <div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary py-1"></div>
+      <div class="md:col-span-3 flex flex-col gap-2">
+        <p class="font-body-md text-body-md text-on-surface-variant"><span class="text-primary font-semibold">各种职业尝试：</span>纸媒记者、企业公关、广告策划、快销marketing、互联网运营</p>
+        <p class="font-body-md text-body-md text-on-surface-variant"><span class="text-primary font-semibold">各种竞赛经历：</span>Martech黑客松一等奖、大学生公关大赛银奖、大学生广告竞赛二等奖</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section class="py-section-padding max-w-container-max mx-auto px-gutter" id="experience">
+  <div class="mb-stack-lg reveal">
+    <h2 class="font-h2 text-h2 uppercase">Experience</h2>
+  </div>
+  <div class="flex flex-col border-t border-outline-variant">
+
+    <!-- Item 1 -->
+    <div class="exp-row py-stack-md border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-gutter px-2 -mx-2 reveal">
+      <div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary py-1">2022.07 — 2025.02</div>
+      <div class="md:col-span-3">
+        <h3 class="font-h3 text-h3">腾讯</h3>
+        <p class="font-body-md text-body-md text-secondary mb-stack-sm">WXG · 微信支付 · 商家基础产品</p>
+        <ul class="flex flex-col gap-unit list-none font-body-md text-body-md text-on-surface-variant">
+          <li>• 负责「极简入驻」项目策划及上线，压缩入驻表单中 27 项资料，入驻耗时中位数由 49.4h 降至 12.2h</li>
+          <li>• 负责「主体开放」产品策划，向微信内其他业务提供开放能力，提升支付主体影响力及商户效率</li>
+          <li>• 作为「淘宝接入微信支付」项目入驻和资金能力 owner，支持淘宝在 1 个月内进件商户 1100 万户</li>
+        </ul>
+      </div>
+    </div>    <!-- Item 2 -->
+    <div onclick="document.getElementById('experience-detail').scrollIntoView({behavior:'smooth'})" class="exp-row py-stack-md border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-gutter px-2 -mx-2 reveal reveal-delay-1 group cursor-pointer">
+      <div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary py-1">2025.02 — 2025.07</div>
+      <div class="md:col-span-3">
+        <div class="flex items-center gap-2">
+          <h3 class="font-h3 text-h3">小红书</h3>
+          <span class="material-symbols-outlined text-[16px] opacity-0 group-hover:opacity-100 transition-opacity duration-200">arrow_outward</span>
+        </div>
+        <p class="font-body-md text-body-md text-secondary mb-stack-sm">开放平台产品</p>
+        <ul class="flex flex-col gap-unit list-none font-body-md text-body-md text-on-surface-variant">
+          <li>• 定义标准 Chatbox 和 SPI 能力，支持外部 agent 进入社区内进行互动（chatbox、评论区互动、个人页挂载）</li>
+          <li>• 负责「小组件」和「智能体」创新项目的 0-1 建设，主要包括完整 Toolkit 链路建设</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div onclick="document.getElementById('case-study-notes').scrollIntoView({behavior:'smooth'})" class="exp-row py-stack-md border-b border-outline-variant grid grid-cols-1 md:grid-cols-4 gap-gutter px-2 -mx-2 reveal reveal-delay-2 group cursor-pointer">
+      <div class="flex flex-col gap-1">
+        <div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary py-1">2025.07 — 至今</div>
+        <span class="inline-block bg-primary text-on-primary font-label-sm text-label-sm px-2 py-0.5 uppercase w-fit">Current</span>
+      </div>
+      <div class="md:col-span-3">
+        <div class="flex items-center gap-2">
+          <h3 class="font-h3 text-h3">小红书</h3>
+          <span class="material-symbols-outlined text-[16px] opacity-0 group-hover:opacity-100 transition-opacity duration-200">arrow_outward</span>
+        </div>
+        <p class="font-body-md text-body-md text-secondary mb-stack-sm">电商商家产品</p>
+        <ul class="flex flex-col gap-unit list-none font-body-md text-body-md text-on-surface-variant">
+          <li>• 负责笔记经营方向，通过「买点洞察」和「智能笔记工具」提升商家创作质量和效率，关键指标打平大盘</li>
+        </ul>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ═══ CASE STUDY ═══ -->
+<section class="py-section-padding bg-surface-container-low border-y border-outline-variant" id="experience-detail">
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="flex flex-col gap-stack-sm">
+
+      <div class="flex flex-col md:flex-row justify-between items-start gap-stack-md reveal">
+        <div class="flex flex-col gap-stack-sm">
+          <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">DETAILED CASE STUDY</p>
+          <h2 class="font-h1 text-h1">AI × 开放平台</h2><p class="font-h3 text-h3 text-on-surface-variant font-normal">从能力定义到生态建设</p>
+        </div>
+        <div class="flex flex-wrap gap-2 md:pt-stack-md">
+          <span class="border border-primary px-3 py-1 font-label-sm text-label-sm uppercase">Open Platform</span>
+          <span class="border border-primary px-3 py-1 font-label-sm text-label-sm uppercase">AI Agent</span>
+          <span class="border border-primary px-3 py-1 font-label-sm text-label-sm uppercase">Product Strategy</span>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="flex gap-0 border-b border-outline-variant mb-0" id="cs-tabs">
+        <button
+          onclick="switchTab(0)"
+          id="cs-tab-0"
+          class="cs-tab px-stack-md py-3 font-label-sm text-label-sm uppercase tracking-widest border-b-2 border-primary text-primary transition-colors duration-200 cursor-pointer"
+        >阶段一</button>
+        <button
+          onclick="switchTab(1)"
+          id="cs-tab-1"
+          class="cs-tab px-stack-md py-3 font-label-sm text-label-sm uppercase tracking-widest border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer"
+        >阶段二</button>
+      </div>
+
+      <!-- Tab Panel 0: 阶段一 -->
+      <div id="cs-panel-0">
+        <div class="pt-stack-sm">
+          <h3 class="font-h3 text-h3 pb-2 reveal">引入外部Agent互动，让 AI 渗透进主站的各个用户场景</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant pb-stack-lg reveal">定义了一套前端的智能体交互规范和外部Agent接入的标准SPI，引入Kimi、Qwen、Minimax等入驻</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-x-stack-lg gap-y-stack-lg" style="align-items:start;">
+
+            <!-- 列1：评论区唤起Agent -->
+            <div class="flex flex-col gap-2 reveal">
+              <p class="font-body-md text-body-md text-on-surface-variant">评论区唤起Agent</p>
+              <div class="relative cursor-pointer group overflow-hidden" onclick="cycleGroup(this)">
+                <img class="w-full object-contain block" src="images/img01.webp" loading="lazy" alt="图片 0001"/>
+                <img class="w-full object-contain hidden" src="images/img02.webp" loading="lazy" alt="图片 0002"/>
+                <div class="absolute bottom-3 right-3 bg-primary/90 text-on-primary px-3 py-1 text-[10px] uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  <span class="material-symbols-outlined text-[13px]">touch_app</span> 点击切换
+                </div>
+              </div>
+            </div>
+
+            <!-- 列2：个人主页挂载Agent -->
+            <div class="flex flex-col gap-2 reveal reveal-delay-1">
+              <p class="font-body-md text-body-md text-on-surface-variant">个人主页挂载Agent</p>
+              <div class="relative cursor-pointer group overflow-hidden" onclick="cycleGroup(this)">
+                <img class="w-full object-contain block" src="images/img03.webp" loading="lazy" alt="图片 0004"/>
+                <img class="w-full object-contain hidden" src="images/img04.webp" loading="lazy" alt="图片 0005"/>
+                <div class="absolute bottom-3 right-3 bg-primary/90 text-on-primary px-3 py-1 text-[10px] uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  <span class="material-symbols-outlined text-[13px]">touch_app</span> 点击切换
+                </div>
+              </div>
+            </div>
+
+            <!-- 列3：Agent互动内容发布为笔记 -->
+            <div class="flex flex-col gap-2 reveal reveal-delay-2">
+              <p class="font-body-md text-body-md text-on-surface-variant">Agent互动内容发布为笔记</p>
+              <div class="relative cursor-pointer group overflow-hidden" onclick="cycleGroup(this)">
+                <img class="w-full object-contain block" src="images/img05.webp" loading="lazy" alt="图片 0006"/>
+                <img class="w-full object-contain hidden" src="images/img06.webp" loading="lazy" alt="图片 0007"/>
+                <img class="w-full object-contain hidden" src="images/img07.webp" loading="lazy" alt="图片 0008"/>
+                <div class="absolute bottom-3 right-3 bg-primary/90 text-on-primary px-3 py-1 text-[10px] uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  <span class="material-symbols-outlined text-[13px]">touch_app</span> 点击循环
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 1: 阶段二 (empty) -->
+      <div id="cs-panel-1" class="hidden">
+        <div class="pt-stack-sm">
+          <h3 class="font-h3 text-h3 pb-2">定义新容器「小组件+智能体」承载AI互动</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant" style="padding-bottom:20px;">定义了小组件的前端交互形态，以及小组件和智能体的完整开发者套件，引入社区内开发者「创作」</p>
+
+          <!-- 核心思考 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            <div class="bg-primary text-on-primary p-stack-md flex flex-col gap-stack-sm">
+              <p class="font-label-sm text-label-sm uppercase tracking-widest opacity-50">核心思考一</p>
+              <p class="font-body-lg text-body-lg leading-relaxed">AI 的价值在于将人类意图高效转化为物理世界的结果，通过小组件帮助用户完成从「知道」到「做到」的跨越</p>
+            </div>
+            <div class="bg-primary text-on-primary p-stack-md flex flex-col gap-stack-sm">
+              <p class="font-label-sm text-label-sm uppercase tracking-widest opacity-50">核心思考二</p>
+              <p class="font-body-lg text-body-lg leading-relaxed">小组件的形态能让承载其中的信息内容在社区中更好地被流转、分发，产生更大辐射</p>
+            </div>
+          </div>
+
+          <!-- 项目展示模块 -->
+          <div class="mt-stack-lg">
+            <div class="flex flex-row gap-0" style="align-items:stretch;overflow:hidden;">
+
+              <!-- 纵向 Tab 栏 -->
+              <div class="flex flex-col border-r border-outline-variant" style="min-width:148px;flex-shrink:0;">
+                <button onclick="switchWjTab(0)" id="wj-tab-0"
+                  class="wj-tab text-left px-stack-sm py-stack-sm font-label-sm text-label-sm uppercase tracking-widest border-l-2 border-primary text-primary bg-surface-container-low transition-colors duration-200 cursor-pointer">
+                  C端链路示意
+                </button>
+                <button onclick="switchWjTab(1)" id="wj-tab-1"
+                  class="wj-tab text-left px-stack-sm py-stack-sm font-label-sm text-label-sm uppercase tracking-widest border-l-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer">
+                  D端链路示意
+                </button>
+                <button onclick="switchWjTab(2)" id="wj-tab-2"
+                  class="wj-tab text-left px-stack-sm py-stack-sm font-label-sm text-label-sm uppercase tracking-widest border-l-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer">
+                  开发者线上项目
+                </button>
+              </div>
+
+              <!-- Tab 内容区 -->
+              <div class="flex-1 pl-stack-md min-w-0">
+
+                <!-- Panel 0: C端链路示意 -->
+                <div id="wj-panel-0">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+                    <!-- 笔记发布链路 -->
+                    <div class="flex flex-col gap-2">
+                      <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">笔记发布链路</p>
+                      <div class="relative cursor-pointer group" onclick="cycleGroup(this)">
+                        <img class="object-contain block" style="max-height:720px;width:auto;max-width:100%;" src="images/img08.webp" loading="lazy" alt="笔记发布 10000"/>
+                        <img class="object-contain hidden" style="max-height:720px;width:auto;max-width:100%;" src="images/img09.webp" loading="lazy" alt="笔记发布 10001"/>
+                        <div class="absolute bottom-3 right-3 bg-primary/90 text-on-primary px-3 py-1 text-[10px] uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                          <span class="material-symbols-outlined text-[13px]">touch_app</span> 点击切换
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 用户消费链路 -->
+                    <div class="flex flex-col gap-2">
+                      <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">用户消费链路</p>
+                      <div class="relative cursor-pointer group" onclick="cycleGroup(this)">
+                        <img class="object-contain block" style="max-height:720px;width:auto;max-width:100%;" src="images/img10.webp" loading="lazy" alt="用户消费 1002"/>
+                        <img class="object-contain hidden" style="max-height:720px;width:auto;max-width:100%;" src="images/img11.webp" loading="lazy" alt="用户消费 1003"/>
+                        <div class="absolute bottom-3 right-3 bg-primary/90 text-on-primary px-3 py-1 text-[10px] uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                          <span class="material-symbols-outlined text-[13px]">touch_app</span> 点击切换
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Panel 1: D端链路示意 -->
+                <div id="wj-panel-1" class="hidden">
+                  <p class="font-body-md text-body-md text-on-surface-variant pb-stack-sm">向开发者提供开放平台、云服务、IDE等Toolkit能力基座</p>
+                  
+<div style="font-family:Inter,sans-serif;font-size:12px;color:#1a1c1c;line-height:1.4;border:1px solid #1a1c1c;overflow-x:auto;">
+
+  <!-- ══ 功能界面 ══ -->
+  <div style="display:flex;border-bottom:1px solid #1a1c1c;">
+    <div style="writing-mode:vertical-rl;padding:16px 10px;font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;border-right:1px solid #1a1c1c;display:flex;align-items:center;justify-content:center;background:#e8e8e8;">功能界面</div>
+    <div style="flex:1;padding:14px;background:#f3f3f3;">
+
+      <div style="display:grid;grid-template-columns:1fr 188px;gap:12px;margin-bottom:12px;">
+
+        <!-- 智能体开放平台 -->
+        <div style="border:1px solid #1a1c1c;padding:12px;background:#fff;">
+          <div style="font-weight:700;font-size:12px;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #dadada;">智能体开放平台</div>
+
+          <div style="border:1px solid #dadada;padding:8px;margin-bottom:8px;">
+            <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;text-align:center;margin-bottom:6px;color:#5f5e5e;">基础信息管理</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">名称/简介信息管理</div>
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">智能体版本发布和管理</div>
+            </div>
+          </div>
+
+          <div style="border:1px solid #dadada;padding:8px;margin-bottom:8px;">
+            <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;text-align:center;margin-bottom:6px;color:#5f5e5e;">应用场景管理</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">应用场景选择</div>
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">应用场景配置</div>
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">应用场景数据看板</div>
+            </div>
+          </div>
+
+          <div style="border:1px solid #dadada;padding:8px;margin-bottom:8px;">
+            <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;text-align:center;margin-bottom:6px;color:#5f5e5e;">模型管理</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">可用模型集合</div>
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">应用模型配置</div>
+              <div style="flex:1;border:1px solid #dadada;padding:5px 6px;font-size:10px;text-align:center;background:#fafafa;">模型计费和支付</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="border:1px solid #dadada;padding:8px;">
+              <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;text-align:center;margin-bottom:6px;color:#5f5e5e;">插件管理</div>
+              <div style="display:flex;gap:5px;">
+                <div style="flex:1;border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">可用插件集合</div>
+                <div style="flex:1;border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">应用插件配置</div>
+              </div>
+            </div>
+            <div style="border:1px solid #dadada;padding:8px;">
+              <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;text-align:center;margin-bottom:6px;color:#5f5e5e;">知识库管理</div>
+              <div style="display:flex;gap:5px;">
+                <div style="flex:1;border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">知识库配置</div>
+                <div style="flex:1;border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">用户笔记授权</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IDE工具 + 低代码编排 -->
+        <div style="display:flex;gap:6px;">
+          <div style="flex:1;border:1px solid #1a1c1c;padding:10px;background:#fff;">
+            <div style="font-weight:700;font-size:12px;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #dadada;">IDE工具</div>
+
+            <div style="border:1px solid #dadada;padding:7px;margin-bottom:7px;">
+              <div style="font-size:10px;font-weight:600;text-align:center;margin-bottom:5px;color:#5f5e5e;">智能体模版</div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <div style="border:1px solid #dadada;padding:3px 5px;font-size:10px;text-align:center;background:#fafafa;">Chatbox类模版</div>
+                <div style="border:1px solid #dadada;padding:3px 5px;font-size:10px;text-align:center;background:#fafafa;color:#aaa;">评论区互动类模版</div>
+                <div style="border:1px solid #dadada;padding:3px 5px;font-size:10px;text-align:center;background:#fafafa;color:#aaa;">直播间互动类模版</div>
+                <div style="border:1px solid #dadada;padding:3px 5px;font-size:10px;text-align:center;background:#fafafa;color:#aaa;">……</div>
+              </div>
+            </div>
+
+            <div style="border:1px solid #dadada;padding:7px;margin-bottom:7px;">
+              <div style="font-size:10px;font-weight:600;text-align:center;margin-bottom:5px;color:#5f5e5e;">调试与发布工具</div>
+              <div style="display:flex;gap:4px;">
+                <div style="flex:1;border:1px solid #dadada;padding:3px 4px;font-size:9px;text-align:center;background:#fafafa;">Chatbox嵌入调试</div>
+                <div style="flex:1;border:1px solid #dadada;padding:3px 4px;font-size:9px;text-align:center;background:#fafafa;">智能体发布部署</div>
+              </div>
+            </div>
+
+            <div style="border:1px solid #dadada;padding:6px;text-align:center;font-size:10px;color:#aaa;background:#fafafa;">AI-coding工具</div>
+          </div>
+
+          <div style="writing-mode:vertical-rl;padding:8px 6px;font-size:10px;letter-spacing:0.1em;border:1px solid #dadada;display:flex;align-items:center;justify-content:center;color:#888;background:#fafafa;">低代码编排工具</div>
+        </div>
+      </div>
+
+      <!-- 发布审核链路 -->
+      <div style="border:1px solid #dadada;padding:10px;background:#fff;">
+        <div style="font-weight:700;font-size:12px;text-align:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0f0f0;">发布审核链路</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;border:1px solid #dadada;padding:8px;text-align:center;font-size:10px;background:#fafafa;">默认测试集测试智能体返回结果</div>
+          <div style="font-size:14px;color:#888;flex-shrink:0;">→</div>
+          <div style="flex:1;border:1px solid #dadada;padding:8px;text-align:center;font-size:10px;background:#fafafa;">机器审核验证内容安全</div>
+          <div style="font-size:14px;color:#888;flex-shrink:0;">→</div>
+          <div style="flex:1;border:1px solid #dadada;padding:8px;text-align:center;font-size:10px;background:#fafafa;">返回审核结果允许发布上线</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ 生态基建 ══ -->
+  <div style="display:flex;">
+    <div style="writing-mode:vertical-rl;padding:16px 10px;font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;border-right:1px solid #1a1c1c;display:flex;align-items:center;justify-content:center;background:#e8e8e8;">生态基建</div>
+    <div style="flex:1;padding:14px;background:#f9f9f9;">
+
+      <!-- Agent基础能力 -->
+      <div style="border:1px solid #dadada;padding:12px;margin-bottom:12px;background:#fff;">
+        <div style="font-weight:700;font-size:12px;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;">Agent基础能力</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+
+          <!-- 模型库 -->
+          <div style="border:1px solid #dadada;padding:8px;">
+            <div style="font-weight:700;font-size:11px;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #f0f0f0;">模型库</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:5px;">
+              <div style="border:1px solid #dadada;padding:4px 3px;font-size:9px;text-align:center;background:#fafafa;">外部模型<br>阿里云基座</div>
+              <div style="border:1px solid #dadada;padding:4px 3px;font-size:9px;text-align:center;background:#fafafa;">外部模型<br>本地部署</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型部署</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型部署</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型调用</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型调用</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型计费</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型计费</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型微调</div>
+              <div style="border:1px solid #dadada;padding:3px;font-size:9px;text-align:center;background:#fafafa;">模型微调</div>
+            </div>
+          </div>
+
+          <!-- 知识库 -->
+          <div style="border:1px solid #dadada;padding:8px;">
+            <div style="font-weight:700;font-size:11px;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #f0f0f0;">知识库</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">知识存储</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">知识向量化检索</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">RAG调优</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">知识处理</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">用户授权链路</div>
+            </div>
+          </div>
+
+          <!-- 记忆库 -->
+          <div style="border:1px solid #dadada;padding:8px;">
+            <div style="font-weight:700;font-size:11px;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #f0f0f0;">记忆库</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">短期会话读写</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">用户对话存储</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">用户对话检索</div>
+            </div>
+          </div>
+
+          <!-- 插件库 -->
+          <div style="border:1px solid #dadada;padding:8px;">
+            <div style="font-weight:700;font-size:11px;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #f0f0f0;">插件库</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">MCP基座</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">插件部署</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">插件调用</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">插件计费</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;">原生能力插件化</div>
+              <div style="border:1px solid #dadada;padding:4px 5px;font-size:10px;text-align:center;background:#fafafa;color:#aaa;">小程序能力插件化</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 底层基础能力 -->
+      <div style="border:1px solid #dadada;padding:12px;background:#fff;">
+        <div style="font-weight:700;font-size:12px;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;">底层基础能力</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+          <div style="border:1px solid #1a1c1c;padding:12px;text-align:center;font-weight:600;font-size:12px;background:#f9f9f9;">云设施</div>
+          <div style="border:1px solid #1a1c1c;padding:12px;text-align:center;font-weight:600;font-size:12px;background:#f9f9f9;">IDE工具</div>
+          <div style="border:1px solid #1a1c1c;padding:12px;text-align:center;font-weight:600;font-size:12px;background:#f9f9f9;">开放网关</div>
+          <div style="border:1px solid #1a1c1c;padding:12px;text-align:center;font-weight:600;font-size:12px;background:#f9f9f9;">算法后台</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+                </div>
+
+                <!-- Panel 2: 开发者线上项目 -->
+                <div id="wj-panel-2" class="hidden">
+                  <div style="display:flex;gap:24px;align-items:flex-start;overflow-x:auto;padding-bottom:8px;">
+
+                    <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+                      <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">任务Bingo</p>
+                      <img src="images/img12.webp" loading="lazy" style="height:560px;width:auto;display:block;" alt="任务Bingo"/>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+                      <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">今天有想法吗</p>
+                      <img src="images/img13.webp" loading="lazy" style="height:560px;width:auto;display:block;" alt="今天有想法吗"/>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+                      <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">图搜搜小工具</p>
+                      <img src="images/img14.webp" loading="lazy" style="height:560px;width:auto;display:block;" alt="图搜搜小工具"/>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+  </div>
+  <!-- Back to Experience -->
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="flex justify-end pt-stack-md">
+      <button onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})" class="flex items-center gap-2 text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-widest transition-colors duration-200 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+        Back
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CASE STUDY 2: 商家笔记智能创作 ═══ -->
+<section class="py-section-padding bg-surface-container-low border-y border-outline-variant" id="case-study-notes">
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="flex flex-col gap-stack-sm">
+
+      <div class="flex flex-col md:flex-row justify-between items-start gap-stack-md reveal">
+        <div class="flex flex-col gap-stack-sm">
+          <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">DETAILED CASE STUDY</p>
+          <h2 class="font-h1 text-h1">商家笔记智能创作</h2><p class="font-h3 text-h3 text-on-surface-variant font-normal">从"AI代写"转向"智能共创"</p>
+        </div>
+        <div class="flex flex-wrap gap-2 md:pt-stack-md">
+          <span class="border border-primary px-3 py-1 font-label-sm text-label-sm uppercase">E-Commerce</span>
+          <span class="border border-primary px-3 py-1 font-label-sm text-label-sm uppercase">AI Tools</span>
+          <span class="border border-primary px-3 py-1 font-label-sm text-label-sm uppercase">Creator Tools</span>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="flex gap-0 border-b border-outline-variant mb-0" id="cs2-tabs">
+        <button onclick="switchCs2Tab(0)" id="cs2-tab-0"
+          class="cs2-tab px-stack-md py-3 font-label-sm text-label-sm uppercase tracking-widest border-b-2 border-primary text-primary transition-colors duration-200 cursor-pointer">阶段一</button>
+        <button onclick="switchCs2Tab(1)" id="cs2-tab-1"
+          class="cs2-tab px-stack-md py-3 font-label-sm text-label-sm uppercase tracking-widest border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer">阶段二</button>
+      </div>
+
+      <!-- Panel 0 -->
+      <div id="cs2-panel-0">
+        <div class="pt-stack-sm">
+          <h3 class="font-h3 text-h3 pb-2">洞察用户买点，建设智能笔记框架</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant pb-stack-sm">智能笔记关键指标（笔记点击率、商卡点击率、GPM）在70分位数上均跑赢大盘</p>
+
+          <!-- 纵向 Tab 模块 -->
+          <div class="mt-stack-md flex flex-col md:flex-row gap-0" style="align-items:stretch;">
+
+            <!-- 纵向 Tab 栏 -->
+            <div class="flex flex-col border-r border-outline-variant" style="min-width:148px;">
+              <button onclick="switchCs2SubTab(0)" id="cs2sub-tab-0"
+                class="cs2sub-tab text-left px-stack-sm py-stack-sm font-label-sm text-label-sm uppercase tracking-widest border-l-2 border-primary text-primary bg-surface-container-low transition-colors duration-200 cursor-pointer">
+                笔记生产链路
+              </button>
+              <button onclick="switchCs2SubTab(1)" id="cs2sub-tab-1"
+                class="cs2sub-tab text-left px-stack-sm py-stack-sm font-label-sm text-label-sm uppercase tracking-widest border-l-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer">
+                买点生产链路
+              </button>
+              <button onclick="switchCs2SubTab(2)" id="cs2sub-tab-2"
+                class="cs2sub-tab text-left px-stack-sm py-stack-sm font-label-sm text-label-sm uppercase tracking-widest border-l-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer">
+                ToB交互
+              </button>
+            </div>
+
+            <!-- Tab 内容区 -->
+            <div class="flex-1 pl-stack-md">
+              <div id="cs2sub-panel-0">
+                <div style="overflow-x:auto;font-family:Inter,sans-serif;font-size:11px;color:#1a1c1c;">
+<div style="min-width:920px;padding:4px 0 8px;">
+
+<div style="display:flex;align-items:flex-end;gap:8px;">
+
+  <!-- ── 左侧输入 + 提取 (bottom-aligned) ── -->
+  <div style="flex-shrink:0;display:flex;flex-direction:column;gap:8px;width:230px;">
+    <!-- 商品笔记 行 -->
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div style="width:72px;height:28px;border:1px solid #1a1c1c;display:flex;align-items:center;justify-content:center;font-weight:600;white-space:nowrap;flex-shrink:0;">商品笔记</div>
+      <div style="color:#aaa;">→</div>
+      <div style="flex:1;border:1px solid #ccc;padding:6px 8px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:.06em;text-align:center;margin-bottom:5px;white-space:nowrap;">卖点信息</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">买点</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">卖点</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">话术</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">话题</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;grid-column:1/3;">人群</div>
+        </div>
+      </div>
+    </div>
+    <!-- 预约笔记 行 -->
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div style="width:72px;height:28px;border:1px solid #1a1c1c;display:flex;align-items:center;justify-content:center;font-weight:600;white-space:nowrap;flex-shrink:0;">预约笔记</div>
+      <div style="color:#aaa;">→</div>
+      <div style="flex:1;border:1px solid #ccc;padding:6px 8px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:.06em;text-align:center;margin-bottom:5px;white-space:nowrap;">直播信息提取</div>
+        <div style="display:flex;align-items:center;gap:3px;margin-bottom:3px;">
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">直播信息</div>
+          <div style="color:#aaa;font-size:10px;">→</div>
+          <div style="height:22px;flex:1;border:1px dashed #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">LLM</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">基础直播信息</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">备播商品关联</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 箭头 + 主旨标注 ── -->
+  <div style="flex-shrink:0;display:flex;flex-direction:column;justify-content:space-around;align-self:flex-end;height:130px;padding:0 2px;font-size:9px;color:#888;text-align:center;gap:4px;">
+    <div style="white-space:nowrap;">→ 笔记主旨</div>
+    <div style="white-space:nowrap;">→ 笔记主旨</div>
+  </div>
+
+  <!-- ── 中间区：知识底座 + 商笔AI ── -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+
+    <!-- 知识底座 -->
+    <div style="display:flex;gap:6px;">
+      <!-- 笔记标杆库 -->
+      <div style="flex:1;border:1px solid #ccc;padding:7px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:.06em;text-align:center;margin-bottom:5px;white-space:nowrap;">笔记标杆库</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;margin-bottom:3px;">笔库</div>
+        <div style="display:flex;gap:3px;">
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商品</div>
+          <div style="height:22px;flex:1;border:1px dashed #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商家</div>
+          <div style="height:22px;flex:1;border:1px dashed #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">关键词</div>
+        </div>
+      </div>
+      <!-- 历史风格 -->
+      <div style="flex:1;border:1px solid #ccc;padding:7px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:.06em;text-align:center;margin-bottom:5px;white-space:nowrap;">历史风格</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;margin-bottom:3px;">商家历史笔记</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">写作风格</div>
+      </div>
+      <!-- 商品理解 -->
+      <div style="flex:1;border:1px solid #ccc;padding:7px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:.06em;text-align:center;margin-bottom:5px;white-space:nowrap;">商品理解</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;margin-bottom:3px;">商品库</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">类目</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商品属性</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商品主图</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商详信息</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 向下箭头 label row -->
+    <div style="display:flex;gap:6px;">
+      <div style="flex:1;text-align:center;font-size:9px;color:#888;white-space:nowrap;">↓ 行文风格</div>
+      <div style="flex:1;text-align:center;font-size:9px;color:#888;white-space:nowrap;">↓ 行文风格</div>
+      <div style="flex:1;text-align:center;font-size:9px;color:#888;white-space:nowrap;">↓ 笔记主体</div>
+    </div>
+
+    <!-- 笔记模型 主框 -->
+    <div style="border:2px solid #1a1c1c;padding:10px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #ccc;white-space:nowrap;">笔记模型</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <!-- 生文链路 -->
+        <div style="border:1px solid #ccc;padding:7px;display:flex;align-items:center;gap:6px;">
+          <div style="height:26px;border:1px solid #ccc;padding:0 10px;display:flex;align-items:center;font-size:10px;white-space:nowrap;flex-shrink:0;">生文 prompt</div>
+          <div style="color:#aaa;flex-shrink:0;">→</div>
+          <div style="height:26px;border:1px dashed #1a1c1c;padding:0 10px;display:flex;align-items:center;font-size:10px;white-space:nowrap;flex-shrink:0;">文本 LLM</div>
+          <div style="color:#aaa;flex-shrink:0;">→</div>
+          <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;">
+            <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:10px;white-space:nowrap;">商笔标题</div>
+            <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:10px;white-space:nowrap;">商笔内容</div>
+          </div>
+        </div>
+        <!-- 生图链路 -->
+        <div style="border:1px solid #ccc;padding:7px;display:flex;align-items:center;gap:6px;">
+          <div style="height:26px;border:1px solid #ccc;padding:0 10px;display:flex;align-items:center;font-size:10px;white-space:nowrap;flex-shrink:0;">生图 prompt</div>
+          <div style="color:#aaa;flex-shrink:0;">→</div>
+          <div style="height:26px;border:1px dashed #1a1c1c;padding:0 10px;display:flex;align-items:center;font-size:10px;white-space:nowrap;flex-shrink:0;">生图 LLM</div>
+          <div style="color:#aaa;flex-shrink:0;">→</div>
+          <div style="flex:1;min-width:0;">
+            <div style="height:26px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:10px;white-space:nowrap;">商笔图片</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 治理模型 ── -->
+  <div style="flex-shrink:0;display:flex;align-items:center;gap:4px;align-self:flex-end;padding-bottom:2px;">
+    <div style="color:#aaa;font-size:11px;">→</div>
+    <div style="height:80px;border:1px solid #ccc;padding:0 7px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:9px;letter-spacing:.08em;white-space:nowrap;">治理模型</div>
+    <div style="color:#aaa;font-size:11px;">→</div>
+  </div>
+
+  <!-- ── 效果评估 ── -->
+  <div style="flex-shrink:0;width:160px;align-self:flex-end;border:1px solid #ccc;padding:9px;">
+    <div style="font-size:10px;font-weight:600;letter-spacing:.05em;text-align:center;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid #ddd;white-space:nowrap;">AI笔记效果评估</div>
+    <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:5px;">
+        <div style="height:22px;width:24px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#aaa;flex-shrink:0;white-space:nowrap;">低分</div>
+        <div style="color:#ccc;font-size:10px;">→</div>
+        <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;color:#aaa;white-space:nowrap;">不对客展示</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <div style="height:22px;width:24px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0;white-space:nowrap;">高分</div>
+        <div style="color:#888;font-size:10px;">→</div>
+        <div style="height:22px;flex:1;border:1px solid #1a1c1c;background:#1a1c1c;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:600;white-space:nowrap;">对客展示</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #ddd;padding-top:7px;display:flex;flex-direction:column;gap:4px;">
+      <div style="height:22px;border:1px dashed #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;color:#aaa;white-space:nowrap;">↑ Badcase 反哺训练</div>
+      <div style="height:22px;border:1px dashed #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;color:#888;white-space:nowrap;">↑ Goodcase 反哺训练</div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+              </div>
+              <div id="cs2sub-panel-1" class="hidden">
+                <div style="overflow-x:auto;font-family:Inter,sans-serif;font-size:11px;color:#1a1c1c;">
+<div style="min-width:1080px;padding:4px 0 8px;">
+
+  <!-- 顶部定位 -->
+  <div style="border:1px solid #ccc;padding:8px 12px;text-align:center;margin-bottom:8px;">
+    <div style="font-weight:700;font-size:12px;margin-bottom:3px;white-space:nowrap;">定位：以用户需求视角描述商品，为供需匹配提供信息基础</div>
+    <div style="font-size:10px;color:#5f5e5e;white-space:nowrap;">买点 = 核心价值主张 + 功能特性 + 适用场景 + 适用人群</div>
+  </div>
+
+  <!-- 5列主体 -->
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px;">
+
+    <!-- 1、买点定义 -->
+    <div style="border:1px solid #ccc;padding:8px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #ddd;white-space:nowrap;">1、买点定义</div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;">原子信息</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">产品核心价值</div>
+        <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;">描述信息</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">产品功能特性/适用场景</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">适用人群</div>
+        <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;">衍生信息</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">用户决策属性</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">适用季节/时间</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">买点提及频次</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">买点适用渠道</div>
+      </div>
+    </div>
+
+    <!-- 2、买点生产-获取数据 -->
+    <div style="border:1px solid #ccc;padding:8px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #ddd;white-space:nowrap;">2、买点生产-获取数据</div>
+      <div style="display:flex;gap:4px;">
+        <div style="flex:1;display:flex;flex-direction:column;gap:3px;">
+          <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;">商品笔记</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">主图</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">标题</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">正文</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">话题标签</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">好评</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">差评</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+          <div>
+            <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:3px;">直播切片</div>
+            <div style="display:flex;gap:2px;">
+              <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">主播话术</div>
+              <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">用户评论</div>
+            </div>
+          </div>
+          <div>
+            <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:3px;">普通笔记</div>
+            <div style="display:flex;gap:2px;">
+              <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">用户评论</div>
+              <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">话题标签</div>
+            </div>
+          </div>
+          <div>
+            <div style="height:22px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:3px;">用户搜索</div>
+            <div style="display:flex;gap:2px;">
+              <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">搜索词</div>
+              <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">搜索结果</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3、买点生产-处理数据 -->
+    <div style="border:1px solid #ccc;padding:8px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #ddd;white-space:nowrap;">3、买点生产-处理数据</div>
+      <div style="border:1px solid #ccc;padding:6px;margin-bottom:6px;">
+        <div style="height:22px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:4px;">清洗数据</div>
+        <div style="display:flex;gap:3px;">
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">获取文本</div>
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">关联类目</div>
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">过滤噪音</div>
+        </div>
+      </div>
+      <div style="border:1px solid #ccc;padding:6px;">
+        <div style="height:22px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:4px;">挖掘数据</div>
+        <div style="display:flex;gap:3px;margin-bottom:3px;">
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">分类</div>
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">去重</div>
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">归纳</div>
+        </div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;margin-bottom:3px;">模型-单渠道数据挖掘</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">模型-多渠道数据归一</div>
+      </div>
+    </div>
+
+    <!-- 4、买点生产-效果评估 -->
+    <div style="border:1px solid #ccc;padding:8px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #ddd;white-space:nowrap;">4、买点生产-效果评估</div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">人工标注评测</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">多模型对比互评</div>
+        <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">属性覆盖度分析</div>
+      </div>
+    </div>
+
+    <!-- 5、买点应用 -->
+    <div style="border:1px solid #ccc;padding:8px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #ddd;white-space:nowrap;">5、买点应用</div>
+      <div style="border:1px solid #ccc;padding:6px;margin-bottom:6px;">
+        <div style="height:22px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:4px;">商品经营</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商品内容创作</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">直播话术提示</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">优化商品信息</div>
+          <div style="height:22px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">提升服务体验</div>
+        </div>
+      </div>
+      <div style="border:1px solid #ccc;padding:6px;">
+        <div style="height:22px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:4px;">供需匹配</div>
+        <div style="display:flex;gap:3px;margin-bottom:3px;">
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">搜索推荐</div>
+          <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">买手推荐</div>
+        </div>
+        <div style="height:22px;border:1px dashed #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;color:#aaa;white-space:nowrap;">……</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 策略行 -->
+  <div style="display:flex;align-items:stretch;gap:6px;margin-bottom:6px;">
+    <div style="width:36px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;white-space:nowrap;flex-shrink:0;">策略</div>
+    <div style="flex:2;border:1px solid #ccc;padding:5px 8px;">
+      <div style="height:22px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;white-space:nowrap;margin-bottom:4px;">召回（应召尽召）</div>
+      <div style="display:flex;gap:4px;">
+        <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">销量</div>
+        <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">类目</div>
+        <div style="height:22px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">时间</div>
+      </div>
+    </div>
+    <div style="flex:2;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">过滤（服务、价格、类目等）</div>
+    <div style="flex:1;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">排序（粗排→精排）</div>
+  </div>
+
+  <!-- 指标行 -->
+  <div style="display:flex;align-items:center;gap:6px;">
+    <div style="width:36px;height:26px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;white-space:nowrap;flex-shrink:0;">指标</div>
+    <div style="height:26px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">买点数量</div>
+    <div style="height:26px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">有价值数据占比</div>
+    <div style="height:26px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">生产时效、品类覆盖率</div>
+    <div style="height:26px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">准确率、召回率、重复率</div>
+    <div style="flex:1;border:1px solid #ccc;padding:3px;">
+      <div style="display:flex;gap:2px;margin-bottom:2px;">
+        <div style="font-size:9px;color:#888;width:24px;flex-shrink:0;display:flex;align-items:center;">交易</div>
+        <div style="height:20px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">CTR</div>
+        <div style="height:20px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">CVR</div>
+      </div>
+      <div style="display:flex;gap:2px;">
+        <div style="font-size:9px;color:#888;width:24px;flex-shrink:0;display:flex;align-items:center;">体验</div>
+        <div style="height:20px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">商家满意度</div>
+        <div style="height:20px;flex:1;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;white-space:nowrap;">买点采纳率</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+              </div>
+              <div id="cs2sub-panel-2" class="hidden">
+                <div class="grid gap-gutter" style="grid-template-columns: 5fr 7fr;">
+
+                  <!-- 智能创作 -->
+                  <div class="flex flex-col gap-2">
+                    <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">智能创作</p>
+                    <div class="relative cursor-pointer overflow-hidden group" onclick="cycleGroup(this)">
+                      <img class="w-full object-contain block" src="images/img15.webp" loading="lazy" alt="智能创作 2001"/>
+                      <img class="w-full object-contain hidden" src="images/img16.webp" loading="lazy" alt="智能创作 2002"/>
+                      <img class="w-full object-contain hidden" src="images/img17.webp" loading="lazy" alt="智能创作 2003"/>
+                      <div class="absolute bottom-3 right-3 bg-primary/90 text-on-primary px-3 py-1 text-[10px] uppercase tracking-widest flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <span class="material-symbols-outlined text-[13px]">touch_app</span> 点击切换
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 买点洞察 -->
+                  <div class="flex flex-col gap-2">
+                    <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">买点洞察</p>
+                    <img class="w-full object-contain block" style="border: 1.5px solid white;" src="images/img18.png" loading="lazy" alt="买点洞察"/>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1 -->
+      <div id="cs2-panel-1" class="hidden">
+        <div class="pt-stack-sm">
+          <h3 class="font-h3 text-h3 pb-2">从"AI代写"转向"智能共创"</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant pb-2">智能创作工具的价值不在于直接给商家提供的AI生成的内容，而在于商家在引导过程中被激发的真实思考和体验表达。</p>
+          <p class="font-body-md text-body-md text-on-surface-variant pb-stack-md">我们明确反对"用AI替代真实、消解真实"的行为，但鼓励"辅助真实表达、提升创作效率"的AI应用。</p>
+
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            <div class="bg-primary text-on-primary p-stack-md flex flex-col gap-stack-sm">
+              <p class="font-label-sm text-label-sm uppercase tracking-widest opacity-50">输入层</p>
+              <ul class="flex flex-col gap-3 font-body-md text-body-md">
+                <li><span class="font-semibold">引导商家挖掘自身真实体验</span>，而非提供现成答案；</li>
+                <li><span class="font-semibold">激发商家个性化表达</span>，而非直接套用固定模板</li>
+              </ul>
+            </div>
+            <div class="bg-primary text-on-primary p-stack-md flex flex-col gap-stack-sm">
+              <p class="font-label-sm text-label-sm uppercase tracking-widest opacity-50">输出层</p>
+              <ul class="flex flex-col gap-3 font-body-md text-body-md">
+                <li><span class="font-semibold">结构化梳理商家思路</span>，而非直接输出完整内容；</li>
+                <li><span class="font-semibold">提供内容参考和参考理由</span>，而非直接应用AI结果</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+          <!-- 交互原型 -->
+          <div class="mt-stack-md reveal">
+            <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-3">Interactive Prototype · 千帆智能生成笔记</p>
+            <div id="proto-outer" style="border:1px solid #cfc4c5;overflow:hidden;position:relative;width:100%;">
+              <iframe
+                id="proto-frame"
+                src="prototype.html"
+                style="width:1280px;height:820px;border:none;display:block;transform-origin:top left;"
+                title="千帆·智能生成笔记·对话式交互原型"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+          <script>
+            (function(){
+              function scaleProto(){
+                var outer = document.getElementById('proto-outer');
+                var frame = document.getElementById('proto-frame');
+                if(!outer||!frame) return;
+                var w = outer.offsetWidth;
+                if(w === 0) return;
+                var scale = w / 1280;
+                frame.style.transform = 'scale(' + scale + ')';
+                outer.style.height = Math.round(820 * scale) + 'px';
+              }
+              // ResizeObserver: fires when element gains real width (even from hidden parent)
+              if(window.ResizeObserver){
+                var ro = new ResizeObserver(function(){ scaleProto(); });
+                ro.observe(document.getElementById('proto-outer'));
+              }
+              window.addEventListener('resize', scaleProto);
+            })();
+          </script>
+      </div>
+
+    </div>
+  </div>
+  <!-- Back to Experience -->
+  <div class="max-w-container-max mx-auto px-gutter">
+    <div class="flex justify-end pt-stack-md">
+      <button onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})" class="flex items-center gap-2 text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-widest transition-colors duration-200 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+        Back
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══ CONTACT ═══ -->
+<section class="py-section-padding border-t border-outline-variant" id="contact">
+  <div class="max-w-container-max mx-auto px-gutter text-center flex flex-col items-center gap-stack-md">
+    <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary reveal">Get in Touch</p>
+    <h2 class="font-h1 text-h1 reveal reveal-delay-1">持续寻找有趣的挑战</h2>
+    <p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary reveal reveal-delay-2">CONSTANTLY PUSH MY LIMITS</p>
+    <div class="flex flex-col items-center gap-unit reveal reveal-delay-3">
+      <p class="font-h3 text-h3">Tel: 18013552568</p>
+      <p class="font-h3 text-h3">WeChat: Harold0515</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="bg-primary py-stack-lg w-full">
+  <div class="flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto px-gutter gap-stack-md">
+    <div class="font-h3 text-h3 font-bold text-on-primary">西奥 · Theo</div>
+    <div class="flex flex-col md:flex-row gap-stack-md items-center">
+      <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-secondary-container">© 2025 Theo Lu. All rights reserved.</span>
+      <div class="flex gap-stack-sm">
+        <a class="text-on-secondary-container hover:text-on-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">Email</a>
+        <a class="text-on-secondary-container hover:text-on-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest underline" href="#">LinkedIn</a>
+        <a class="text-on-secondary-container hover:text-on-primary transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Image cycle: cycles through all imgs in a container ──
+  function cycleGroup(container) {
+    const images = Array.from(container.querySelectorAll('img'));
+    const current = images.findIndex(img => !img.classList.contains('hidden'));
+    images[current].classList.add('hidden');
+    images[(current + 1) % images.length].classList.remove('hidden');
+  }
+
+  // ── Scroll-reveal (Intersection Observer) ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ── Scroll-spy (active nav link) ──
+  const sections = ['intro','education','experience','contact'];
+  const navLinks = document.querySelectorAll('#nav-links a[data-section]');
+
+  function updateActiveNav() {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('nav-active');
+      if (link.dataset.section === current) link.classList.add('nav-active');
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // ── Mobile hamburger menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    document.getElementById('ham-line1').style.transform = open ? 'rotate(45deg) translate(6px, 5px)' : '';
+    document.getElementById('ham-line2').style.opacity = open ? '0' : '1';
+    document.getElementById('ham-line3').style.transform = open ? 'rotate(-45deg) translate(5px, -4px)' : '';
+    document.getElementById('ham-line3').style.width = open ? '24px' : '16px';
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    document.getElementById('ham-line1').style.transform = '';
+    document.getElementById('ham-line2').style.opacity = '1';
+    document.getElementById('ham-line3').style.transform = '';
+    document.getElementById('ham-line3').style.width = '16px';
+  }
+
+  // ── Case study tabs ──
+  function switchTab(idx) {
+    const panels = document.querySelectorAll('[id^="cs-panel-"]');
+    const tabs   = document.querySelectorAll('.cs-tab');
+    panels.forEach((p, i) => p.classList.toggle('hidden', i !== idx));
+    tabs.forEach((t, i) => {
+      t.classList.toggle('border-primary', i === idx);
+      t.classList.toggle('text-primary', i === idx);
+      t.classList.toggle('border-transparent', i !== idx);
+      t.classList.toggle('text-on-surface-variant', i !== idx);
+    });
+  }
+
+  // ── 小组件 vertical tabs ──
+  function switchWjTab(idx) {
+    [0,1,2].forEach(i => {
+      const panel = document.getElementById('wj-panel-' + i);
+      const tab   = document.getElementById('wj-tab-' + i);
+      const active = i === idx;
+      panel.classList.toggle('hidden', !active);
+      tab.classList.toggle('border-primary',         active);
+      tab.classList.toggle('text-primary',           active);
+      tab.classList.toggle('bg-surface-container-low', active);
+      tab.classList.toggle('border-transparent',     !active);
+      tab.classList.toggle('text-on-surface-variant',!active);
+      tab.classList.remove('bg-surface-container-low');
+      if (active) tab.classList.add('bg-surface-container-low');
+    });
+  }
+
+  // ── Case study 2 tabs ──
+  function switchCs2Tab(idx) {
+    [0,1].forEach(i => {
+      const panel = document.getElementById('cs2-panel-' + i);
+      const tab   = document.getElementById('cs2-tab-' + i);
+      const active = i === idx;
+      panel.classList.toggle('hidden', !active);
+      tab.classList.toggle('border-primary',          active);
+      tab.classList.toggle('text-primary',            active);
+      tab.classList.toggle('border-transparent',      !active);
+      tab.classList.toggle('text-on-surface-variant', !active);
+    });
+  }
+
+  // ── Case study 2 sub-tabs ──
+  function switchCs2SubTab(idx) {
+    [0,1,2].forEach(i => {
+      const panel = document.getElementById('cs2sub-panel-' + i);
+      const tab   = document.getElementById('cs2sub-tab-' + i);
+      const active = i === idx;
+      panel.classList.toggle('hidden', !active);
+      tab.classList.toggle('border-primary',          active);
+      tab.classList.toggle('text-primary',            active);
+      tab.classList.toggle('bg-surface-container-low', active);
+      tab.classList.toggle('border-transparent',      !active);
+      tab.classList.toggle('text-on-surface-variant', !active);
+      if (!active) tab.classList.remove('bg-surface-container-low');
+    });
+  }
+</script>
+</body>
+</html>
